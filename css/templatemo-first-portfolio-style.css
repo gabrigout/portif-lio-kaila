@@ -11,16 +11,27 @@ https://templatemo.com/tm-578-first-portfolio
   CUSTOM PROPERTIES ( VARIABLES )             
 -----------------------------------------*/
 :root {
-  --white-color:                  #ffffff;
-  --primary-color:                #535da1;
-  --secondary-color:              #14B789;
-  --section-bg-color:             #f9f9f9;
-  --dark-color:                   #000000;
-  --p-color:                      #717275;
-  --border-color:                 #e9eaeb;
-  --featured-border-color:        #727aab;
+  --white-color:                  #fffdf9;
+  --primary-color:                #4a0f22;
+  --secondary-color:              #6b1832;
+  --section-bg-color:             #efe6dc;
+  --dark-color:                   #2b1a20;
+  --p-color:                      #5e4f55;
+  --border-color:                 #e6d9cf;
+  --featured-border-color:        #c9a9a0;
+  --night-color:                  #6b1832;
+  --offwhite-color:               #f8f3ec;
+  --pink-color:                   #e9b8c4;
+  --wave-color:                   #4a0f22;
+  --fundo-vazio:                  #3a0d1c;
+  --sombra-rgb:                   74, 15, 34;
+  --token-borda-1:                #c98ea3;
+  --token-borda-2:                #9b4a63;
+  --token-borda-3:                #5e1229;
+  --token-aro:                    conic-gradient(from 210deg, #fffdf9, #e9b8c4, #b06a80, #f8f3ec, #e9b8c4, #9b4a63, #fffdf9);
 
   --body-font-family:             'DM Sans', sans-serif;
+  --title-font-family:            'Space Grotesk', 'DM Sans', sans-serif;
 
   --h1-font-size:                 62px;
   --h2-font-size:                 48px;
@@ -1204,14 +1215,748 @@ strong {
   font-size: var(--copyright-font-size);
 }
 
-.hero-placeholder {
-  position: relative;
-  z-index: 22;
-  min-height: 350px;
-  margin-top: 40px;
-}
-
 .clients-name {
   font-weight: var(--font-weight-bold);
   color: var(--p-color);
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: VISUAL
+  Paleta vinho e off-white, fontes
+  Space Grotesk e DM Sans, e efeitos
+-----------------------------------------*/
+
+body {
+  background: var(--offwhite-color);
+}
+
+/* Fontes */
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: var(--title-font-family);
+  letter-spacing: -0.5px;
+}
+
+h1,
+h2 {
+  letter-spacing: -1.5px;
+}
+
+/* Menu escuro */
+.navbar-nav .nav-link {
+  color: var(--white-color);
+}
+
+.navbar-nav .nav-link::after {
+  background: var(--pink-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.navbar-nav .nav-link.active::after,
+.navbar-nav .nav-link:hover::after {
+  background: var(--pink-color);
+  transform: scaleX(1);
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+  color: var(--pink-color);
+}
+
+.navbar .custom-btn:hover {
+  color: var(--secondary-color);
+}
+
+.is-sticky,
+.is-sticky .navbar .container {
+  background: var(--night-color);
+}
+
+.is-sticky .navbar-brand,
+.is-sticky .navbar-brand:hover {
+  color: var(--white-color);
+}
+
+.is-sticky .navbar-nav .nav-link {
+  color: var(--white-color);
+}
+
+.is-sticky .navbar-nav .nav-link.active,
+.is-sticky .navbar-nav .nav-link:hover {
+  color: var(--pink-color);
+}
+
+.is-sticky .navbar .custom-btn {
+  border-color: var(--white-color);
+  color: var(--white-color);
+}
+
+.is-sticky .navbar .custom-btn:hover {
+  background: var(--white-color);
+  color: var(--secondary-color);
+}
+
+/* Topo escuro */
+.hero {
+  background: var(--night-color);
+}
+
+.hero .hero-title {
+  background: transparent;
+  box-shadow: none;
+  color: var(--white-color);
+  padding: 0;
+  font-size: 50px;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.hero .hero-title .destaque {
+  color: var(--pink-color);
+}
+
+/* "Cidade das Mangueiras" marcado como marca-texto */
+.hero-subtitulo .destaque {
+  color: var(--primary-color);
+  background: var(--pink-color);
+  padding: 0 0.2em;
+  border-radius: 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (min-width: 992px) {
+  .hero-subtitulo .destaque {
+    white-space: nowrap;
+  }
+}
+
+.hero .hero-title {
+  font-size: 64px;
+}
+
+.hero-subtitulo {
+  position: relative;
+  z-index: 22;
+  margin-bottom: 44px;
+  color: var(--offwhite-color);
+  font-family: var(--title-font-family);
+  font-size: 36px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.hero .custom-btn {
+  font-size: 20px;
+  padding: 14px 34px;
+  border-radius: var(--border-radius-large);
+}
+
+.hero-acao {
+  position: relative;
+  z-index: 22;
+  margin-bottom: 28px;
+}
+
+.hero-contato {
+  position: relative;
+  z-index: 22;
+}
+
+.hero .custom-link.hero-fale {
+  background: transparent;
+  border: 2px solid var(--offwhite-color);
+  color: var(--offwhite-color);
+}
+
+.hero .custom-link.hero-fale:hover {
+  background: var(--offwhite-color);
+  color: var(--secondary-color);
+}
+
+/* Menu horizontal alinhado à esquerda */
+.navbar .container {
+  padding-left: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  padding-right: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+}
+
+.navbar .navbar-nav {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 40px;
+  margin: 0;
+}
+
+.navbar.navbar-expand .navbar-nav .nav-link {
+  margin: 0;
+  padding: 14px 0;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.hero .custom-link {
+  background-color: var(--offwhite-color);
+  color: var(--secondary-color);
+}
+
+.hero .custom-link:hover {
+  background-color: var(--pink-color);
+  color: var(--primary-color);
+}
+
+/* Efeito 2: cursor da frase digitando */
+.cursor-digitando {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  background: var(--pink-color);
+  vertical-align: -0.08em;
+  animation: cursor-pisca 1s steps(1) infinite;
+}
+
+@keyframes cursor-pisca {
+  50% { opacity: 0; }
+}
+
+/* Foto redonda do topo: troca de foto ao clicar ou tocar */
+.hero-foto {
+  position: relative;
+  z-index: 22;
+  display: block;
+  width: min(380px, 78vw);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  perspective: 1200px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* espessura da ficha e sombra no chão */
+  box-shadow:
+    0 4px 0 var(--token-borda-1),
+    0 8px 0 var(--token-borda-2),
+    0 12px 0 var(--token-borda-3),
+    0 16px 4px rgba(0, 0, 0, 0.25),
+    0 40px 60px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hero-foto:active {
+  transform: translateY(6px);
+  box-shadow:
+    0 2px 0 var(--token-borda-1),
+    0 4px 0 var(--token-borda-2),
+    0 6px 0 var(--token-borda-3),
+    0 8px 4px rgba(0, 0, 0, 0.25),
+    0 24px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero-foto:focus-visible {
+  outline: 3px solid var(--offwhite-color);
+  outline-offset: 8px;
+}
+
+.hero-foto-cartao {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.hero-foto.is-virada .hero-foto-cartao {
+  transform: rotateY(180deg);
+}
+
+.hero-foto-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  /* aro em relevo, com brilho de metal rosé */
+  background: var(--token-aro);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    inset 0 -5px 10px rgba(var(--sombra-rgb), 0.4),
+    inset 0 5px 8px rgba(255, 255, 255, 0.6);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* centro rebaixado e reflexo de luz sobre a foto */
+.hero-foto-face::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 2;
+  border-radius: 50%;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 40%);
+  box-shadow:
+    inset 0 0 0 2px rgba(var(--sombra-rgb), 0.6),
+    inset 0 14px 26px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.hero-foto-verso {
+  transform: rotateY(180deg);
+}
+
+.hero-foto-face img {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.hero-foto-pendente {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--fundo-vazio);
+  padding: 40px;
+  color: var(--border-color);
+  font-size: var(--copyright-font-size);
+  text-align: center;
+}
+
+/* Aviso abaixo da foto */
+.hero-foto-dica {
+  position: relative;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 44px 0 0;
+  color: var(--offwhite-color);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+}
+
+.hero-foto-dica i {
+  color: var(--pink-color);
+  font-size: 20px;
+  animation: dica-toque 1.6s ease-in-out infinite;
+}
+
+@keyframes dica-toque {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Efeito 5: moldura deslocada nas fotos retangulares */
+.foto-moldura {
+  position: relative;
+  margin-right: 16px;
+  margin-bottom: 16px;
+}
+
+.foto-moldura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--secondary-color);
+  border-radius: var(--border-radius-medium);
+  transform: translate(16px, 16px);
+  pointer-events: none;
+}
+
+.foto-moldura > * {
+  position: relative;
+}
+
+/* Efeito 3: cartões de produção que sobem */
+@media (hover: hover) {
+  .projects-thumb {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .projects-thumb:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 2.5rem rgba(26, 18, 22, 0.18);
+  }
+
+  .projects-thumb .placeholder-box,
+  .projects-thumb .projects-image {
+    transition: transform 0.45s ease;
+  }
+
+  .projects-thumb:hover .placeholder-box {
+    transform: scale(1.03);
+  }
+}
+
+/* Efeito 1: elementos sobem e aparecem ao rolar */
+.js-revelar .revelar {
+  opacity: 0;
+  transform: translateY(70px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.65, 0.25, 1), transform 0.9s cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+.js-revelar .revelar.revelar-imagem {
+  transform: translateY(70px) scale(0.9);
+}
+
+.js-revelar .revelar.is-visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Celular e tablet: menu e topo escuros */
+@media screen and (max-width: 991px) {
+  .navbar .container {
+    background: var(--night-color);
+  }
+
+  .navbar-brand,
+  .navbar-brand:hover {
+    color: var(--white-color);
+  }
+
+  .navbar .custom-btn {
+    border-color: var(--white-color);
+    color: var(--white-color);
+  }
+
+  .navbar-toggler .navbar-toggler-icon,
+  .navbar-toggler .navbar-toggler-icon:before,
+  .navbar-toggler .navbar-toggler-icon:after {
+    background: var(--white-color);
+  }
+
+  .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background: transparent;
+  }
+
+  .navbar-nav .nav-link {
+    color: var(--white-color);
+  }
+
+  .hero {
+    padding-bottom: 140px;
+  }
+
+  .hero .hero-title {
+    font-size: 48px;
+  }
+
+  .hero-subtitulo {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  .hero {
+    padding-top: 160px;
+  }
+
+  .navbar .container {
+    padding: 4px 16px;
+  }
+
+  .navbar .navbar-nav {
+    gap: 0 22px;
+  }
+
+  .navbar.navbar-expand .navbar-nav .nav-link {
+    font-size: 14px;
+    padding: 12px 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero .hero-title {
+    font-size: 40px;
+  }
+
+  .hero-subtitulo {
+    font-size: 24px;
+  }
+
+  .hero .custom-btn {
+    font-size: 17px;
+    padding: 12px 26px;
+  }
+
+  .navbar .container {
+    padding: 4px 12px;
+  }
+
+  .navbar .navbar-nav {
+    gap: 0 14px;
+  }
+
+  .navbar.navbar-expand .navbar-nav .nav-link {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
+
+/* Quem pede menos movimento no aparelho vê o site parado */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js-revelar .revelar {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: CONTEÚDO
+-----------------------------------------*/
+
+/* Fotos retangulares */
+.foto-moldura .about-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* Experiências */
+.exp-card {
+  height: 100%;
+  background: var(--white-color);
+}
+
+.exp-card h4 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.exp-body {
+  padding: 20px 30px 26px;
+}
+
+.exp-funcao {
+  color: var(--dark-color);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 4px;
+}
+
+.exp-periodo {
+  color: var(--secondary-color);
+  font-size: var(--copyright-font-size);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: 12px;
+}
+
+/* Cursos */
+.cursos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cursos-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 14px 30px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cursos-lista li:last-child {
+  border-bottom: 0;
+}
+
+.cursos-ano {
+  color: var(--secondary-color);
+  font-weight: var(--font-weight-bold);
+  min-width: 56px;
+}
+
+/* Filtros de produções */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 20px;
+}
+
+.filtro-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 2px solid var(--secondary-color);
+  border-radius: var(--border-radius-large);
+  background: transparent;
+  color: var(--secondary-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.filtro-btn:hover,
+.filtro-btn.is-ativo {
+  background: var(--secondary-color);
+  color: var(--white-color);
+}
+
+.filtro-btn:focus-visible {
+  outline: 3px solid var(--pink-color);
+  outline-offset: 2px;
+}
+
+.producao.is-oculta {
+  display: none;
+}
+
+.producao.is-entrando {
+  animation: producao-entra 0.45s ease;
+}
+
+@keyframes producao-entra {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+.projects-info p {
+  font-size: 16px;
+}
+
+.producao-link {
+  color: var(--secondary-color);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Contato */
+.contato-email {
+  color: var(--secondary-color);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.contato-redes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contato-redes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.contato-redes i {
+  color: var(--secondary-color);
+  font-size: 20px;
+}
+
+.contato-redes a {
+  color: var(--dark-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.contato-redes a:hover {
+  color: var(--secondary-color);
+}
+
+/* Créditos do modelo no rodapé */
+.creditos-modelo {
+  margin-top: 16px;
+}
+
+.creditos-modelo p {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.creditos-modelo a {
+  color: var(--secondary-color);
+}
+
+/* Cartão de informações: texto longo alinhado ao lado do rótulo */
+.profile-body p {
+  display: flex;
+  align-items: center;
+}
+
+.profile-body .profile-small-title {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.profile-body p > span:last-child {
+  padding: 10px 20px 10px 0;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 480px) {
+  .profile-body p {
+    font-size: 15px;
+  }
+
+  .profile-body .profile-small-title {
+    min-width: 100px;
+    margin-right: 6px;
+    padding: 13px 14px;
+  }
+
+  .profile-body p > span:last-child {
+    padding-right: 12px;
+  }
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: TEMA VERDE
+  Ativado ao clicar na foto do topo
+-----------------------------------------*/
+.hero svg path {
+  fill: var(--wave-color);
+}
+
+html.tema-verde {
+  --white-color:                  #fffffb;
+  --primary-color:                #123524;
+  --secondary-color:              #1f5a3d;
+  --section-bg-color:             #e4ece1;
+  --dark-color:                   #17261d;
+  --p-color:                      #4b5a51;
+  --border-color:                 #d5e3d4;
+  --featured-border-color:        #9fbfa9;
+  --night-color:                  #1f5a3d;
+  --offwhite-color:               #f6f7f1;
+  --pink-color:                   #b9e0c4;
+  --wave-color:                   #123524;
+  --fundo-vazio:                  #0f2a1d;
+  --sombra-rgb:                   18, 53, 36;
+  --token-borda-1:                #9fcfae;
+  --token-borda-2:                #4f8a64;
+  --token-borda-3:                #123524;
+  --token-aro:                    conic-gradient(from 210deg, #fffffb, #b9e0c4, #5f9b74, #f6f7f1, #b9e0c4, #3f7a55, #fffffb);
+}
+
+/* Troca de cores suave, só durante a mudança de tema */
+@media (prefers-reduced-motion: no-preference) {
+  html.tema-transicao *:not(.hero-foto-cartao),
+  html.tema-transicao *::before,
+  html.tema-transicao *::after {
+    transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, fill 0.8s ease, box-shadow 0.8s ease !important;
+    transition-delay: 0s !important;
+  }
 }
