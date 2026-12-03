@@ -1185,3 +1185,33 @@ strong {
   }
 }
 
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: MARCADORES
+-----------------------------------------*/
+.placeholder-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 300px;
+  padding: 20px;
+  border: 2px dashed var(--p-color);
+  border-radius: var(--border-radius-medium);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--p-color);
+  font-size: var(--copyright-font-size);
+}
+
+.hero-placeholder {
+  position: relative;
+  z-index: 22;
+  min-height: 350px;
+  margin-top: 40px;
+}
+
+.clients-name {
+  font-weight: var(--font-weight-bold);
+  color: var(--p-color);
+}
