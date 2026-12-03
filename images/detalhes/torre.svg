@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 300" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1f5a3d" stroke-width="1.6">
+<path d="M90,2 V22"/><circle cx="90" cy="24" r="2.5"/>
+<path d="M90,27 L56,128 H124 Z"/>
+<path d="M80,57 H100 M73,78 H107 M66,99 H114 M60,118 H120" stroke-width="1"/>
+<path d="M82,84 H98 V104 H82 Z M80,84 L90,74 L100,84"/>
+<path d="M50,128 H130 L140,138 H40 Z"/>
+<path d="M60,138 V250 M120,138 V250 M40,138 L42,250 M140,138 L138,250"/>
+<path d="M66,186 A24,24 0 0 1 114,186"/>
+<path d="M69,188 H88 V232 H69 Z M92,188 H111 V232 H92 Z"/>
+<path d="M69,199 H88 M69,210 H88 M69,221 H88 M78.5,188 V232 M92,199 H111 M92,210 H111 M92,221 H111 M101.5,188 V232" stroke-width=".9"/>
+<path d="M44,180 A14,14 0 0 1 58,166 M136,180 A14,14 0 0 0 122,166"/>
+<path d="M46,196 H56 V236 H46 Z M124,196 H134 V236 H124 Z" stroke-width="1.2"/>
+<path d="M24,250 H156 V264 H24 Z"/>
+<path d="M30,264 V296 M150,264 V296 M10,296 H170"/>
+<path d="M44,272 A10,10 0 0 1 64,272 V296 M116,272 A10,10 0 0 1 136,272 V296 M80,272 A10,10 0 0 1 100,272 V296"/>
+</g></svg>

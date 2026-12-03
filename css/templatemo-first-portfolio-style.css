@@ -1887,37 +1887,43 @@ h2 {
   color: var(--secondary-color);
 }
 
-/* Cartão de informações: texto longo alinhado ao lado do rótulo */
-.profile-body p {
-  display: flex;
-  align-items: center;
+/* Cartão de informações: todas as linhas com a mesma coluna de rótulo */
+.info-lista p {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  align-items: stretch;
+  margin: 0;
 }
 
-.profile-body .profile-small-title {
-  flex: none;
-  align-self: stretch;
+.info-lista .profile-small-title {
   display: flex;
   align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 24px 14px 30px;
+  white-space: nowrap;
 }
 
-.profile-body p > span:last-child {
-  padding: 10px 20px 10px 0;
+.info-lista p > span:last-child {
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
   overflow-wrap: anywhere;
 }
 
 @media screen and (max-width: 480px) {
-  .profile-body p {
+  .info-lista p {
+    grid-template-columns: 118px minmax(0, 1fr);
     font-size: 15px;
   }
 
-  .profile-body .profile-small-title {
-    min-width: 100px;
-    margin-right: 6px;
-    padding: 13px 14px;
+  .info-lista .profile-small-title {
+    padding: 12px 12px 12px 16px;
+    white-space: normal;
   }
 
-  .profile-body p > span:last-child {
-    padding-right: 12px;
+  .info-lista p > span:last-child {
+    padding: 12px 14px;
   }
 }
 
@@ -1926,10 +1932,6 @@ h2 {
   PORTFÓLIO KAILA FONSECA: TEMA VERDE
   Ativado ao clicar na foto do topo
 -----------------------------------------*/
-.hero svg path {
-  fill: var(--wave-color);
-}
-
 html.tema-verde {
   --white-color:                  #fffffb;
   --primary-color:                #123524;
@@ -1956,7 +1958,606 @@ html.tema-verde {
   html.tema-transicao *:not(.hero-foto-cartao),
   html.tema-transicao *::before,
   html.tema-transicao *::after {
-    transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, fill 0.8s ease, box-shadow 0.8s ease !important;
+    transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, fill 0.8s ease, box-shadow 0.8s ease, opacity 0.8s ease, padding-bottom 0.8s ease !important;
     transition-delay: 0s !important;
+  }
+}
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: FUNDOS ILUSTRADOS DO TOPO
+  Vinho: jornalismo. Verde: Belém.
+  A camada verde aparece por cima da vinho na troca de tema,
+  então a troca nunca mostra o topo vazio.
+-----------------------------------------*/
+:root {
+  --veu-rgb: 42, 8, 20;
+  --sobre-rgb: 248, 243, 236;
+}
+
+html.tema-verde {
+  --veu-rgb: 10, 36, 23;
+  --sobre-rgb: 246, 247, 241;
+}
+
+/* Cor da seção Sobre por trás das camadas, para a divisa não marcar linha */
+.hero {
+  background: var(--offwhite-color);
+}
+
+.hero-fundo {
+  position: absolute;
+  inset: 0 0 -2px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+.hero-fundo-camada {
+  position: absolute;
+  inset: 0;
+  /* degradê atrás do texto, ilustração e cor de base */
+  background:
+    radial-gradient(ellipse 34% 46% at 47% 46%, rgba(var(--veu), var(--veu-forte)) 0%, rgba(var(--veu), var(--veu-meio)) 50%, rgba(var(--veu), 0) 100%),
+    var(--ilustracao) center bottom / cover no-repeat,
+    rgb(var(--base));
+}
+
+.hero-fundo-vinho {
+  --ilustracao: url(../images/fundo-vinho.jpg);
+  --base: 58, 13, 28;
+  --veu: 42, 8, 20;
+  --veu-forte: 0.74;
+  --veu-meio: 0.5;
+}
+
+.hero-fundo-verde {
+  --ilustracao: none;
+  --base: 15, 42, 29;
+  --veu: 10, 36, 23;
+  --veu-forte: 0.6;
+  --veu-meio: 0.35;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* A ilustração verde é baixada em segundo plano (fundo-verde-pronto) */
+html.fundo-verde-pronto .hero-fundo-verde,
+html.tema-verde .hero-fundo-verde {
+  --ilustracao: url(../images/fundo-verde.jpg);
+}
+
+html.tema-verde .hero-fundo-verde {
+  opacity: 1;
+}
+
+/* Passagem do topo para a seção Sobre: borda de papel rasgado na cor da página,
+   com uma sombra curta para dar relevo (fica parada, por cima do fundo) */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask: url(../images/detalhes/borda-rasgada.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(../images/detalhes/borda-rasgada.svg) 0 0 / 100% 100% no-repeat;
+}
+
+.hero::before {
+  bottom: 0;
+  height: 30px;
+  background: rgba(var(--veu-rgb), 0.35);
+  -webkit-mask-image: url(../images/detalhes/borda-rasgada-sombra.svg);
+  mask-image: url(../images/detalhes/borda-rasgada-sombra.svg);
+}
+
+.hero::after {
+  bottom: -1px;
+  height: 30px;
+  background-color: var(--offwhite-color);
+  background-image: url(../images/detalhes/papel.svg);
+}
+
+/* Brilho suave sobre o sol, que fica no mesmo ponto nas duas ilustrações */
+.hero-brilho {
+  position: absolute;
+  left: 86%;
+  top: 43%;
+  width: 30vmin;
+  height: 30vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 228, 0.55) 0%, rgba(255, 244, 228, 0.18) 45%, rgba(255, 244, 228, 0) 70%);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fundo {
+    animation: hero-profundidade 26s ease-in-out infinite alternate;
+  }
+
+  .hero-brilho {
+    animation: hero-brilho 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-profundidade {
+  from { transform: scale(1); }
+  to   { transform: scale(1.035); }
+}
+
+@keyframes hero-brilho {
+  from { opacity: 0.3; }
+  to   { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fundo-verde {
+    transition: none;
+  }
+}
+
+/* Computador: texto e foto na área central livre das ilustrações,
+   deixando as bordas à mostra */
+@media screen and (min-width: 992px) {
+  .hero {
+    height: min(100vh, 56vw);
+    min-height: 600px;
+    /* bloco um pouco acima do centro, para livrar a garça, a manga e o microfone */
+    padding: 90px 0 12.5vw;
+  }
+
+  .hero .container {
+    max-width: clamp(600px, 50vw, 900px);
+  }
+
+  .hero .row {
+    flex-wrap: nowrap;
+    align-items: center;
+    --bs-gutter-x: 2rem;
+  }
+
+  .hero .row > .col-lg-7 {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .hero .row > .col-lg-5 {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .hero-text {
+    top: 0;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(46px, 4vw, 72px);
+  }
+
+  .hero-subtitulo {
+    font-size: clamp(26px, 2.2vw, 40px);
+    margin-bottom: clamp(24px, 2.2vw, 40px);
+  }
+
+  .hero-foto {
+    width: clamp(200px, 17.5vw, 330px);
+  }
+
+  .hero-foto-dica {
+    margin-top: clamp(20px, 2.2vw, 36px);
+    font-size: 14px;
+  }
+
+  /* Menu com fundo translúcido, legível sobre as duas ilustrações */
+  .navbar .navbar-nav {
+    margin-left: -28px;
+    padding: 0 28px;
+    border-radius: var(--border-radius-large);
+    background: rgba(var(--veu-rgb), 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .is-sticky .navbar .navbar-nav {
+    margin-left: 0;
+    padding: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Celular e tablet: a ilustração preenche o topo inteiro, por trás de tudo.
+   Como a tela é estreita, o desenho desliza devagar de um lado ao outro
+   para mostrar a cena completa. O véu escurece mais em cima, atrás do texto. */
+@media screen and (max-width: 991px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: 90px;
+  }
+
+  .hero-text {
+    margin-bottom: 56px;
+  }
+
+  .hero-fundo {
+    right: auto;
+    width: auto;
+    min-width: 100%;
+    height: calc(100% + 2px);
+    aspect-ratio: 1376 / 768;
+    transform-origin: 0 50%;
+  }
+
+  .hero-fundo-camada {
+    background:
+      linear-gradient(180deg, rgba(var(--veu), 0.62) 0%, rgba(var(--veu), 0.5) 40%, rgba(var(--veu), 0.22) 70%, rgba(var(--veu), 0.1) 100%),
+      var(--ilustracao) center / cover no-repeat,
+      rgb(var(--base));
+  }
+
+  .hero::before,
+  .hero::after {
+    height: 18px;
+  }
+
+  /* o brilho acompanha o sol, que fica a 86% da largura do desenho */
+  .hero-brilho {
+    top: 45%;
+    width: 30vh;
+    height: 30vh;
+  }
+
+  /* ícone de e-mail claro sobre o fundo escuro */
+  .hero .navbar-icon {
+    background: var(--white-color);
+    color: var(--primary-color);
+  }
+}
+
+@media screen and (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+  .hero-fundo {
+    animation: hero-panorama 45s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-panorama {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw - 100%)); }
+}
+
+/* Dica da foto legível sobre as ilustrações */
+.hero-foto-dica {
+  text-shadow: 0 1px 2px rgba(var(--veu-rgb), 0.9), 0 0 12px rgba(var(--veu-rgb), 0.8);
+}
+
+/* Faixa "Onde já atuei": logotipos (mostra o nome enquanto o arquivo não existir) */
+.logos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  max-width: 200px;
+  text-align: center;
+}
+
+.logo-item img {
+  display: block;
+  max-width: 180px;
+  max-height: 80px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-item.tem-logo .clients-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 480px) {
+  .logos-lista {
+    gap: 24px 32px;
+  }
+
+  .logo-item img {
+    max-width: 130px;
+    max-height: 64px;
+  }
+}
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: TRANSIÇÃO DENTRO DA FOTO
+  Do jornalismo (microfone) para Belém (mercado e garça)
+-----------------------------------------*/
+.foto-transicao {
+  position: absolute;
+  inset: 14px;
+  z-index: 5;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.foto-transicao.is-ativa {
+  visibility: visible;
+}
+
+/* Cada ilustração preenche todo o círculo, centralizada e sem distorção.
+   A cor de fundo é a da própria ilustração, como reserva enquanto carrega. */
+.foto-transicao-ilustracao {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.foto-transicao-microfone {
+  background: #630822;
+}
+
+.foto-transicao-torre {
+  background: #0c311e;
+}
+
+.foto-transicao-ilustracao img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.foto-transicao-onda {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid;
+  opacity: 0;
+}
+
+.foto-transicao.para-verde .foto-transicao-onda {
+  border-color: #b9e0c4;
+}
+
+.foto-transicao.para-vinho .foto-transicao-onda {
+  border-color: #e9b8c4;
+}
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: DETALHES DE FUNDO DAS SEÇÕES
+  Traço fino, opacidade baixa, nas bordas e cantos.
+  ::before = vinho (jornalismo), ::after = verde (Belém).
+  Trocam junto com o tema. Textura leve de papel sobre o off-white.
+-----------------------------------------*/
+.about,
+.featured,
+.experiences,
+.services,
+.courses,
+.projects,
+.contact,
+.site-footer {
+  background-image: url(../images/detalhes/papel.svg);
+}
+
+.about,
+.featured,
+.experiences,
+.services,
+.courses,
+.projects,
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.about > .container,
+.featured > .container,
+.experiences > .container,
+.services > .container,
+.courses > .container,
+.projects > .container,
+.contact > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about::before, .about::after,
+.featured::before, .featured::after,
+.experiences::before, .experiences::after,
+.services::before, .services::after,
+.courses::before, .courses::after,
+.projects::before, .projects::after,
+.contact::before, .contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  transition: opacity 0.8s ease;
+}
+
+.about::before, .featured::before, .experiences::before, .services::before,
+.courses::before, .projects::before, .contact::before {
+  opacity: 0.1;
+}
+
+.about::after, .featured::after, .experiences::after, .services::after,
+.courses::after, .projects::after, .contact::after {
+  opacity: 0;
+}
+
+html.tema-verde .about::before, html.tema-verde .featured::before,
+html.tema-verde .experiences::before, html.tema-verde .services::before,
+html.tema-verde .courses::before, html.tema-verde .projects::before,
+html.tema-verde .contact::before {
+  opacity: 0;
+}
+
+html.tema-verde .about::after, html.tema-verde .featured::after,
+html.tema-verde .experiences::after, html.tema-verde .services::after,
+html.tema-verde .courses::after, html.tema-verde .projects::after,
+html.tema-verde .contact::after {
+  opacity: 0.12;
+}
+
+/* Sobre: recorte de jornal, microfone com ondas e avião de papel /
+   galho de mangueira, linhas do rio e folhas soltas */
+.about::before {
+  background-image: url(../images/detalhes/jornal-canto.svg), url(../images/detalhes/microfone-ondas.svg), url(../images/detalhes/aviao-papel.svg);
+  background-position: right -40px top -24px, left 1% bottom -16px, left 4% top 36px;
+  background-size: 340px auto, 230px auto, 200px auto;
+}
+
+.about::after {
+  background-image: url(../images/detalhes/galho-mangueira.svg), url(../images/detalhes/rio.svg), url(../images/detalhes/folhas.svg);
+  background-position: right -24px top -8px, left -24px bottom 18px, left 5% top 44px;
+  background-size: 360px auto, 340px auto, 170px auto;
+}
+
+/* Informações: colunas de jornal descendo pela borda esquerda / garça */
+.featured::before {
+  background-image: url(../images/detalhes/colunas.svg);
+  background-position: left 8px top 0;
+  background-size: 92px auto;
+  background-repeat: repeat-y;
+}
+
+.featured::after {
+  background-image: url(../images/detalhes/garca.svg), url(../images/detalhes/folhas.svg);
+  background-position: left 4px bottom 16px, right 3% top 40px;
+  background-size: 130px auto, 150px auto;
+}
+
+/* Experiências: recortes de página nos cantos de baixo /
+   pedras portuguesas nas bordas laterais */
+.experiences::before {
+  background-image: url(../images/detalhes/jornal-canto-inf-esq.svg), url(../images/detalhes/jornal-canto-inf-dir.svg);
+  background-position: left -36px bottom -24px, right -36px bottom -24px;
+  background-size: 290px auto, 290px auto;
+}
+
+.experiences::after {
+  background-image: url(../images/detalhes/pedras.svg), url(../images/detalhes/pedras.svg);
+  background-position: left 0 top 0, right 0 top 80px;
+  background-size: 100px auto, 100px auto;
+  background-repeat: repeat-y, repeat-y;
+}
+
+/* Áreas: aviões de papel nos cantos de cima / galhos de mangueira */
+.services::before {
+  background-image: url(../images/detalhes/aviao-papel.svg), url(../images/detalhes/aviao-papel-esq.svg);
+  background-position: left 3% top 48px, right 3% top 90px;
+  background-size: 220px auto, 190px auto;
+}
+
+.services::after {
+  background-image: url(../images/detalhes/galho-mangueira-esq.svg), url(../images/detalhes/galho-mangueira.svg);
+  background-position: left -24px top -8px, right -24px top -8px;
+  background-size: 320px auto, 320px auto;
+}
+
+/* Cursos: ondas sonoras na borda direita / linhas do rio */
+.courses::before {
+  background-image: url(../images/detalhes/ondas.svg), url(../images/detalhes/aviao-papel.svg);
+  background-position: right 0 center, left 6% top 70px;
+  background-size: 190px auto, 170px auto;
+}
+
+.courses::after {
+  background-image: url(../images/detalhes/rio.svg), url(../images/detalhes/folhas.svg);
+  background-position: right -30px bottom 40px, left 6% top 60px;
+  background-size: 340px auto, 160px auto;
+}
+
+/* Produções: microfone no canto de cima e colunas na borda direita /
+   torre do Ver-o-Peso e linhas do rio */
+.projects::before {
+  background-image: url(../images/detalhes/microfone-ondas.svg), url(../images/detalhes/colunas.svg);
+  background-position: left 2% top 40px, right 8px top 0;
+  background-size: 220px auto, 92px auto;
+  background-repeat: no-repeat, repeat-y;
+}
+
+.projects::after {
+  background-image: url(../images/detalhes/torre.svg), url(../images/detalhes/rio.svg);
+  background-position: left 3% top 40px, right -30px bottom 60px;
+  background-size: 170px auto, 340px auto;
+}
+
+/* Contato: recorte e avião no canto de baixo / galho e folhas */
+.contact::before {
+  background-image: url(../images/detalhes/jornal-canto-inf-dir.svg), url(../images/detalhes/aviao-papel-esq.svg);
+  background-position: right -36px bottom -24px, right 22% bottom 40px;
+  background-size: 290px auto, 190px auto;
+}
+
+.contact::after {
+  background-image: url(../images/detalhes/galho-mangueira-inf.svg), url(../images/detalhes/folhas.svg);
+  background-position: right -24px bottom -8px, right 26% bottom 50px;
+  background-size: 340px auto, 150px auto;
+}
+
+/* Celular: um detalhe por seção, menor */
+@media screen and (max-width: 767px) {
+  .about::before { background-image: url(../images/detalhes/jornal-canto.svg); background-position: right -50px top -20px; background-size: 210px auto; }
+  .about::after { background-image: url(../images/detalhes/galho-mangueira.svg); background-position: right -30px top -6px; background-size: 220px auto; }
+
+  .featured::before { background-size: 60px auto; background-position: left 0 top 0; }
+  .featured::after { background-image: url(../images/detalhes/garca.svg); background-position: left 0 bottom 10px; background-size: 90px auto; }
+
+  .experiences::before { background-image: url(../images/detalhes/jornal-canto-inf-dir.svg); background-position: right -40px bottom -20px; background-size: 200px auto; }
+  .experiences::after { background-image: url(../images/detalhes/pedras.svg); background-position: right -40px top 0; background-size: 70px auto; background-repeat: repeat-y; }
+
+  .services::before { background-image: url(../images/detalhes/aviao-papel.svg); background-position: right 4% top 40px; background-size: 150px auto; }
+  .services::after { background-image: url(../images/detalhes/galho-mangueira.svg); background-position: right -20px top -6px; background-size: 220px auto; }
+
+  .courses::before { background-image: url(../images/detalhes/ondas.svg); background-position: right 0 top 20px; background-size: 120px auto; }
+  .courses::after { background-image: url(../images/detalhes/rio.svg); background-position: right -30px bottom 20px; background-size: 220px auto; }
+
+  .projects::before { background-image: url(../images/detalhes/microfone-ondas.svg); background-position: right 0 top 20px; background-size: 150px auto; background-repeat: no-repeat; }
+  .projects::after { background-image: url(../images/detalhes/torre.svg); background-position: right 4% top 20px; background-size: 110px auto; }
+
+  .contact::before { background-image: url(../images/detalhes/jornal-canto-inf-dir.svg); background-position: right -40px bottom -20px; background-size: 200px auto; }
+  .contact::after { background-image: url(../images/detalhes/galho-mangueira-inf.svg); background-position: right -20px bottom -6px; background-size: 220px auto; }
+
+  .about::before, .featured::before, .experiences::before, .services::before,
+  .courses::before, .projects::before, .contact::before {
+    opacity: 0.08;
+  }
+
+  html.tema-verde .about::after, html.tema-verde .featured::after,
+  html.tema-verde .experiences::after, html.tema-verde .services::after,
+  html.tema-verde .courses::after, html.tema-verde .projects::after,
+  html.tema-verde .contact::after {
+    opacity: 0.1;
   }
 }
