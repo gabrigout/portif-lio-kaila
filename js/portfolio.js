@@ -284,8 +284,13 @@
     var proximo = document.querySelector(".carrossel-proximo");
     var barra = document.querySelector(".carrossel-progresso-barra");
     var quadro = null;
+    var atual = document.querySelector(".carrossel-atual");
+    var totalCards = document.querySelector(".carrossel-total");
+    var totalMaterias = document.querySelector(".carrossel-materias");
 
     slides.forEach(function (slide, i) { slide.style.setProperty("--i", i); });
+    if (totalCards) totalCards.textContent = slides.length;
+    if (totalMaterias) totalMaterias.textContent = slides.length + document.querySelectorAll(".acervo-item").length;
 
     function atualizar() {
       quadro = null;
@@ -307,6 +312,7 @@
       });
 
       slides.forEach(function (slide) { slide.classList.toggle("is-centro", slide === maisPerto); });
+      if (atual && maisPerto) atual.textContent = slides.indexOf(maisPerto) + 1;
 
       var maximo = faixa.scrollWidth - largura;
       var progresso = maximo > 0 ? faixa.scrollLeft / maximo : 1;
@@ -385,6 +391,106 @@
     atualizar();
   }
 
+  // Acervo com todas as matérias: abre e fecha, filtro por ano e busca por título
+  function iniciarAcervo() {
+    var botao = document.querySelector(".acervo-botao");
+    var painel = document.getElementById("acervo");
+    if (!botao || !painel) return;
+
+    var campo = painel.querySelector(".acervo-campo");
+    var botoesAno = painel.querySelectorAll(".acervo-ano");
+    var itens = Array.prototype.slice.call(painel.querySelectorAll(".acervo-item"));
+    var resultado = painel.querySelector(".acervo-resultado");
+    var vazio = painel.querySelector(".acervo-vazio");
+    var ano = "todos";
+
+    function normalizar(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    itens.forEach(function (item) {
+      item.setAttribute("data-busca", normalizar(item.querySelector(".projects-title").textContent));
+    });
+
+    function aplicar() {
+      var termo = normalizar(campo.value.trim());
+      var visiveis = 0;
+
+      itens.forEach(function (item) {
+        var mostra = (ano === "todos" || item.getAttribute("data-ano") === ano) &&
+          item.getAttribute("data-busca").indexOf(termo) !== -1;
+        item.hidden = !mostra;
+        if (mostra) visiveis++;
+      });
+
+      vazio.hidden = visiveis > 0;
+      resultado.textContent = "Mostrando " + visiveis + " de " + itens.length + " matérias do acervo";
+    }
+
+    botao.addEventListener("click", function () {
+      var abrir = painel.hidden;
+      painel.hidden = !abrir;
+      botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+      botao.textContent = abrir ? "Fechar acervo" : "Ver todas as matérias";
+      if (abrir) aplicar();
+    });
+
+    botoesAno.forEach(function (b) {
+      b.addEventListener("click", function () {
+        ano = b.getAttribute("data-ano");
+        botoesAno.forEach(function (outro) {
+          var ativo = outro === b;
+          outro.classList.toggle("is-ativo", ativo);
+          outro.setAttribute("aria-pressed", ativo ? "true" : "false");
+        });
+        aplicar();
+      });
+    });
+
+    campo.addEventListener("input", aplicar);
+    aplicar();
+  }
+
+  // Vídeos da aba Reportagem: o player do YouTube só carrega após o clique
+  // e é removido (volta a miniatura) ao trocar de aba
+  function iniciarVideos() {
+    var quadros = document.querySelectorAll(".video-quadro");
+    if (!quadros.length) return;
+
+    var guardados = [];
+
+    quadros.forEach(function (quadro) {
+      var botao = quadro.querySelector(".video-play");
+      if (!botao) return;
+      var registro = { quadro: quadro, botao: botao };
+      guardados.push(registro);
+
+      botao.addEventListener("click", function () {
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + botao.getAttribute("data-video-id") + "?autoplay=1&rel=0";
+        iframe.title = botao.getAttribute("data-video-titulo") || "Vídeo";
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        quadro.replaceChild(iframe, botao);
+        registro.iframe = iframe;
+        iframe.focus();
+      });
+    });
+
+    function parar() {
+      guardados.forEach(function (registro) {
+        if (!registro.iframe) return;
+        registro.quadro.replaceChild(registro.botao, registro.iframe);
+        registro.iframe = null;
+      });
+    }
+
+    document.querySelectorAll(".filtro-btn").forEach(function (botao) {
+      botao.addEventListener("click", parar);
+    });
+  }
+
   // Filtros de produções
   function iniciarFiltros() {
     var botoes = document.querySelectorAll(".filtro-btn");
@@ -421,6 +527,8 @@
     iniciarFoto();
     iniciarFiltros();
     iniciarCarrossel();
+    iniciarAcervo();
+    iniciarVideos();
   });
 
   window.addEventListener("load", prepararFundoVerde);
