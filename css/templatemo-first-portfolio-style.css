@@ -3699,3 +3699,50 @@ html.tema-verde .section-title-wrap::after { opacity: 1; }
     right: 10px;
   }
 }
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: FOTOS NOS CARTÕES DE ÁREAS
+  Faixa de foto no topo de cada cartão, até as bordas; o enquadramento fica em style="object-position" no HTML.
+-----------------------------------------*/
+.services-foto {
+  display: block;
+  width: calc(100% + 80px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: -40px -40px 28px;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.services-thumb:hover .services-foto {
+  filter: brightness(1.05);
+}
+
+@media screen and (max-width: 575px) {
+  .services-foto {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-foto {
+    transition: none;
+  }
+}
+
+/* cartões de Áreas: somente foto, título e texto. O losango com ícone fica oculto e o espaço reservado a ele foi removido */
+.services-thumb .services-icon-wrap {
+  display: none !important; /* a classe d-flex do Bootstrap usa !important */
+}
+
+.services-thumb {
+  padding-bottom: 40px;
+}
+
+@media screen and (max-width: 991px) {
+  .services-thumb {
+    padding-bottom: 36px;
+  }
+}
