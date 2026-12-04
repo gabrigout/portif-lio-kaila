@@ -28,7 +28,12 @@ https://templatemo.com/tm-578-first-portfolio
   --token-borda-1:                #c98ea3;
   --token-borda-2:                #9b4a63;
   --token-borda-3:                #5e1229;
-  --token-aro:                    conic-gradient(from 210deg, #fffdf9, #e9b8c4, #b06a80, #f8f3ec, #e9b8c4, #9b4a63, #fffdf9);
+  --aro-1: #fffdf9;
+  --aro-2: #e9b8c4;
+  --aro-3: #b06a80;
+  --aro-4: #f8f3ec;
+  --aro-5: #9b4a63;
+  --token-aro:                    conic-gradient(from 210deg, var(--aro-1), var(--aro-2), var(--aro-3), var(--aro-4), var(--aro-2), var(--aro-5), var(--aro-1));
 
   --body-font-family:             'DM Sans', sans-serif;
   --title-font-family:            'Space Grotesk', 'DM Sans', sans-serif;
@@ -1950,12 +1955,17 @@ html.tema-verde {
   --token-borda-1:                #9fcfae;
   --token-borda-2:                #4f8a64;
   --token-borda-3:                #123524;
-  --token-aro:                    conic-gradient(from 210deg, #fffffb, #b9e0c4, #5f9b74, #f6f7f1, #b9e0c4, #3f7a55, #fffffb);
+  --aro-1: #fffffb;
+  --aro-2: #b9e0c4;
+  --aro-3: #5f9b74;
+  --aro-4: #f6f7f1;
+  --aro-5: #3f7a55;
+  --token-aro:                    conic-gradient(from 210deg, var(--aro-1), var(--aro-2), var(--aro-3), var(--aro-4), var(--aro-2), var(--aro-5), var(--aro-1));
 }
 
 /* Troca de cores suave, só durante a mudança de tema */
 @media (prefers-reduced-motion: no-preference) {
-  html.tema-transicao *:not(.hero-foto-cartao),
+  html.tema-transicao *:not(.hero-foto-cartao):not(.foto-vinho):not(.foto-verde),
   html.tema-transicao *::before,
   html.tema-transicao *::after {
     transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, fill 0.8s ease, box-shadow 0.8s ease, opacity 0.8s ease, padding-bottom 0.8s ease !important;
@@ -3766,9 +3776,22 @@ html.tema-verde .section-title-wrap::after { opacity: 1; }
   PORTFÓLIO KAILA FONSECA: FOTOS DAS SEÇÕES SOBRE E FORMAÇÃO POR TEMA
   No tema verde, uma foto diferente aparece no lugar da foto do tema vinho, com troca suave.
 -----------------------------------------*/
+/* Troca gradual a partir do centro: a foto do tema atual fica por cima e se abre do meio
+   para as bordas, com a borda da abertura esfumada. A foto anterior fica por baixo. */
+@property --abertura {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 .foto-moldura.foto-trocavel .foto-vinho,
 .foto-moldura.foto-trocavel .foto-verde {
-  transition: opacity 0.8s ease, visibility 0s linear 0s;
+  --abertura: 0%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--abertura) - 24%), transparent var(--abertura));
+  mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--abertura) - 24%), transparent var(--abertura));
+  /* sai de cena só depois que a outra terminou de abrir */
+  transition: --abertura 0s linear 1.4s;
+  z-index: 1;
 }
 
 .foto-moldura.foto-trocavel .foto-verde {
@@ -3776,27 +3799,30 @@ html.tema-verde .section-title-wrap::after { opacity: 1; }
   inset: 0;
   height: 100%;
   object-position: 50% 55%;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
 }
 
-html.tema-verde .foto-moldura.foto-trocavel .foto-verde {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
+.foto-moldura.foto-trocavel .foto-vinho {
+  --abertura: 130%;
+  z-index: 2;
+  transition: --abertura 1.4s cubic-bezier(.45, .05, .25, 1);
 }
 
 html.tema-verde .foto-moldura.foto-trocavel .foto-vinho {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+  --abertura: 0%;
+  z-index: 1;
+  transition: --abertura 0s linear 1.4s;
+}
+
+html.tema-verde .foto-moldura.foto-trocavel .foto-verde {
+  --abertura: 130%;
+  z-index: 2;
+  transition: --abertura 1.4s cubic-bezier(.45, .05, .25, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .foto-moldura.foto-trocavel .foto-vinho,
   .foto-moldura.foto-trocavel .foto-verde {
-    transition: none;
+    transition: none !important;
   }
 }
 
@@ -3828,29 +3854,6 @@ html.tema-verde .foto-moldura.foto-trocavel .foto-vinho {
   object-position: 50% 30%;
 }
 
-/*---------------------------------------
-  PORTFÓLIO KAILA FONSECA: TRANSIÇÃO NAS FOTOS RETANGULARES DAS SEÇÕES
-  Mesma animação da foto do topo (ondas, abertura em círculo e ilustrações),
-  recortada no formato da moldura.
------------------------------------------*/
-.foto-moldura > .foto-transicao-retangular {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border-radius: var(--border-radius-medium);
-}
-
-.foto-transicao-retangular .foto-transicao-ilustracao {
-  border-radius: 0;
-}
-
-/* ondas continuam circulares, com o diâmetro igual ao lado menor da moldura */
-.foto-transicao-retangular .foto-transicao-onda {
-  width: auto;
-  height: 100%;
-  aspect-ratio: 1;
-}
-
 /* aviso abaixo das fotos que trocam fotos e cores ao clique */
 .foto-dica {
   display: flex;
@@ -3872,5 +3875,154 @@ html.tema-verde .foto-moldura.foto-trocavel .foto-vinho {
 @media (prefers-reduced-motion: reduce) {
   .foto-dica i {
     animation: none;
+  }
+}
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: MOLDURA 3D DAS FOTOS DO CORPO
+  Duas placas atrás da foto, em degradê, com borda clara e sombra funda.
+  As cores seguem o tema (vinho ou verde).
+-----------------------------------------*/
+.foto-moldura {
+  isolation: isolate;
+  margin-right: 28px;
+  margin-bottom: 28px;
+  border-radius: var(--border-radius-medium);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.94),
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    0 26px 44px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* placa de trás: degradê do tema, mais escura embaixo, com brilho na borda de cima */
+.foto-moldura::before {
+  z-index: -2;
+  border: 0;
+  background: linear-gradient(150deg,
+    color-mix(in srgb, var(--secondary-color) 62%, #fff) 0%,
+    var(--secondary-color) 42%,
+    color-mix(in srgb, var(--secondary-color) 55%, #000) 100%);
+  transform: translate(26px, 26px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.18),
+    0 24px 36px -14px rgba(0, 0, 0, 0.5);
+}
+
+/* placa do meio: contorno claro, dá a sensação de camadas */
+.foto-moldura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid color-mix(in srgb, var(--secondary-color) 35%, #fff);
+  border-radius: var(--border-radius-medium);
+  background: color-mix(in srgb, var(--secondary-color) 14%, #fff);
+  transform: translate(13px, 13px);
+  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 575px) {
+  .foto-moldura {
+    margin-right: 20px;
+    margin-bottom: 20px;
+  }
+
+  .foto-moldura::before {
+    transform: translate(18px, 18px);
+  }
+
+  .foto-moldura::after {
+    transform: translate(9px, 9px);
+  }
+}
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: TROCA DE TEMA EM DEGRADÊ
+  As cores do tema são registradas como valores animáveis. Assim, tudo que usa essas cores
+  (degradês, sombras, aros, véus) muda aos poucos, sem piscar, junto com as fotos.
+-----------------------------------------*/
+@property --secondary-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6b1832;
+}
+
+@property --pink-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9b8c4;
+}
+
+@property --token-borda-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c98ea3;
+}
+
+@property --token-borda-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9b4a63;
+}
+
+@property --token-borda-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5e1229;
+}
+
+@property --aro-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fffdf9;
+}
+
+@property --aro-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9b8c4;
+}
+
+@property --aro-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b06a80;
+}
+
+@property --aro-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8f3ec;
+}
+
+@property --aro-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9b4a63;
+}
+
+@property --veu-rgb {
+  syntax: "<number>#";
+  inherits: true;
+  initial-value: 42, 8, 20;
+}
+
+@property --sombra-rgb {
+  syntax: "<number>#";
+  inherits: true;
+  initial-value: 74, 15, 34;
+}
+
+@property --sobre-rgb {
+  syntax: "<number>#";
+  inherits: true;
+  initial-value: 248, 243, 236;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: --secondary-color 0.8s ease, --pink-color 0.8s ease, --token-borda-1 0.8s ease, --token-borda-2 0.8s ease, --token-borda-3 0.8s ease, --aro-1 0.8s ease, --aro-2 0.8s ease, --aro-3 0.8s ease, --aro-4 0.8s ease, --aro-5 0.8s ease, --veu-rgb 0.8s ease, --sombra-rgb 0.8s ease, --sobre-rgb 0.8s ease;
   }
 }

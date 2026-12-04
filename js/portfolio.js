@@ -134,28 +134,21 @@
       }, 900);
     }
 
-    // Cada foto trocável das seções ganha a mesma animação da foto do topo, dentro da própria moldura
-    var transicoesFotos = [];
-    document.querySelectorAll(".foto-trocavel").forEach(function (moldura) {
-      var t = criarTransicao(moldura, true);
-      if (t) transicoesFotos.push({ moldura: moldura, transicao: t });
-    });
-
-    function alternar(transicaoAtiva) {
+    function alternar() {
       if (animando) return;
 
       var virada = !foto.classList.contains("is-virada");
       foto.setAttribute("aria-pressed", virada ? "true" : "false");
 
       // Sem animação: a ficha gira e as cores mudam suavemente
-      if (!transicaoAtiva) {
+      if (!transicao) {
         foto.classList.toggle("is-virada", virada);
         trocarTema(virada);
         return;
       }
 
       animando = true;
-      transicaoAtiva.tocar(virada, function aoCobrir() {
+      transicao.tocar(virada, function aoCobrir() {
         // Com a foto coberta, troca a imagem de uma vez e muda as cores do site
         cartao.style.transition = "none";
         foto.classList.toggle("is-virada", virada);
@@ -167,15 +160,7 @@
       });
     }
 
-    foto.addEventListener("click", function () {
-      alternar(transicao);
-    });
-
-    foto.addEventListener("trocar-tema", function (evento) {
-      var origem = evento.detail && evento.detail.origem;
-      var achada = transicoesFotos.filter(function (i) { return i.moldura === origem; })[0];
-      alternar(achada ? achada.transicao : null);
-    });
+    foto.addEventListener("click", alternar);
   }
 
   // Fotos das seções Sobre e Formação: clicar (ou Enter e Espaço) faz o mesmo que a foto do topo,
@@ -199,17 +184,14 @@
       f.setAttribute("tabindex", "0");
       f.setAttribute("aria-label", "Trocar foto e cores do site");
 
-      // A foto clicada toca a mesma animação da foto do topo, dentro da própria moldura
-      function pedirTroca() {
-        gatilho.dispatchEvent(new CustomEvent("trocar-tema", { detail: { origem: f } }));
-      }
-
-      f.addEventListener("click", pedirTroca);
+      f.addEventListener("click", function () {
+        gatilho.click();
+      });
 
       f.addEventListener("keydown", function (evento) {
         if (evento.key === "Enter" || evento.key === " ") {
           evento.preventDefault();
-          pedirTroca();
+          gatilho.click();
         }
       });
     });
@@ -221,11 +203,11 @@
   // Animação dentro do círculo da foto: ondas de transmissão saem do centro,
   // a ilustração do jornalismo (microfone) se abre sobre a foto e se dissolve
   // na ilustração de Belém (mercado e garça). Na volta, o caminho é o inverso.
-  function criarTransicao(foto, retangular) {
+  function criarTransicao(foto) {
     if (reduzMovimento || !Element.prototype.animate) return null;
 
     var camada = document.createElement("span");
-    camada.className = "foto-transicao" + (retangular ? " foto-transicao-retangular" : "");
+    camada.className = "foto-transicao";
     camada.setAttribute("aria-hidden", "true");
     camada.innerHTML =
       '<span class="foto-transicao-ilustracao foto-transicao-microfone"><img alt="" decoding="async"></span>' +
