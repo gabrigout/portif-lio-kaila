@@ -1,37 +1,47 @@
-//jquery-click-scroll
-//by syamsul'isul' Arifin
+// Rolagem suave do menu e destaque do item ativo.
+// Baseado no jquery-click-scroll (syamsul'isul' Arifin), reescrito para
+// usar um unico ouvinte de rolagem, com leitura limitada a um quadro.
 
 var sectionArray = [1, 2, 3, 4, 5];
 
-$.each(sectionArray, function(index, value){
-          
-     $(document).scroll(function(){
-         var offsetSection = $('#' + 'section_' + value).offset().top - 90;
-         var docScroll = $(document).scrollTop();
-         var docScroll1 = docScroll + 1;
-         
-        
-         if ( docScroll1 >= offsetSection ){
-             $('.navbar-nav .nav-item .nav-link').removeClass('active');
-             $('.navbar-nav .nav-item .nav-link:link').addClass('inactive');  
-             $('.navbar-nav .nav-item .nav-link').eq(index).addClass('active');
-             $('.navbar-nav .nav-item .nav-link').eq(index).removeClass('inactive');
-         }
-         
-     });
-    
-    $('.click-scroll').eq(index).click(function(e){
-        var offsetClick = $('#' + 'section_' + value).offset().top - 90;
-        e.preventDefault();
-        $('html, body').animate({
-            'scrollTop':offsetClick
-        }, 300)
-    });
-    
-});
+(function () {
+    var itens = $('.navbar-nav .nav-item .nav-link');
+    var agendado = false;
 
-$(document).ready(function(){
-    $('.navbar-nav .nav-item .nav-link:link').addClass('inactive');    
-    $('.navbar-nav .nav-item .nav-link').eq(0).addClass('active');
-    $('.navbar-nav .nav-item .nav-link:link').eq(0).removeClass('inactive');
-});
+    function atualizar() {
+        agendado = false;
+        var rolagem = $(document).scrollTop() + 1;
+        var ativo = -1;
+        $.each(sectionArray, function (index, value) {
+            var alvo = $('#section_' + value);
+            if (alvo.length && rolagem >= alvo.offset().top - 90) {
+                ativo = index;
+            }
+        });
+        if (ativo < 0) return;
+        itens.removeClass('active');
+        itens.addClass('inactive');
+        itens.eq(ativo).addClass('active').removeClass('inactive');
+    }
+
+    $(document).on('scroll', function () {
+        if (agendado) return;
+        agendado = true;
+        window.requestAnimationFrame(atualizar);
+    });
+
+    $.each(sectionArray, function (index, value) {
+        $('.click-scroll').eq(index).on('click', function (e) {
+            e.preventDefault();
+            $('html, body').animate({
+                scrollTop: $('#section_' + value).offset().top - 90
+            }, 300);
+        });
+    });
+
+    $(document).ready(function () {
+        itens.addClass('inactive');
+        itens.eq(0).addClass('active');
+        itens.eq(0).removeClass('inactive');
+    });
+})();

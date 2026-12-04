@@ -28,8 +28,7 @@
       ".filtros",
       ".producao",
       ".contact .contact-info",
-      ".site-footer .copyright-text-wrap",
-      ".creditos-modelo"
+      ".site-footer .copyright-text-wrap"
     ];
     var imagens = ".foto-moldura, .hero-foto-area";
     var elementos = document.querySelectorAll(seletores.join(", "));
@@ -135,21 +134,28 @@
       }, 900);
     }
 
-    foto.addEventListener("click", function () {
+    // Cada foto trocável das seções ganha a mesma animação da foto do topo, dentro da própria moldura
+    var transicoesFotos = [];
+    document.querySelectorAll(".foto-trocavel").forEach(function (moldura) {
+      var t = criarTransicao(moldura, true);
+      if (t) transicoesFotos.push({ moldura: moldura, transicao: t });
+    });
+
+    function alternar(transicaoAtiva) {
       if (animando) return;
 
       var virada = !foto.classList.contains("is-virada");
       foto.setAttribute("aria-pressed", virada ? "true" : "false");
 
       // Sem animação: a ficha gira e as cores mudam suavemente
-      if (!transicao) {
+      if (!transicaoAtiva) {
         foto.classList.toggle("is-virada", virada);
         trocarTema(virada);
         return;
       }
 
       animando = true;
-      transicao.tocar(virada, function aoCobrir() {
+      transicaoAtiva.tocar(virada, function aoCobrir() {
         // Com a foto coberta, troca a imagem de uma vez e muda as cores do site
         cartao.style.transition = "none";
         foto.classList.toggle("is-virada", virada);
@@ -159,17 +165,67 @@
       }, function aoTerminar() {
         animando = false;
       });
+    }
+
+    foto.addEventListener("click", function () {
+      alternar(transicao);
     });
+
+    foto.addEventListener("trocar-tema", function (evento) {
+      var origem = evento.detail && evento.detail.origem;
+      var achada = transicoesFotos.filter(function (i) { return i.moldura === origem; })[0];
+      alternar(achada ? achada.transicao : null);
+    });
+  }
+
+  // Fotos das seções Sobre e Formação: clicar (ou Enter e Espaço) faz o mesmo que a foto do topo,
+  // trocando o tema vinho e verde. As fotos de cada tema se alternam junto com as cores.
+  function iniciarFotosTrocaveis() {
+    var gatilho = document.getElementById("hero-foto");
+    var fotos = document.querySelectorAll(".foto-trocavel");
+    if (!gatilho || !fotos.length) return;
+
+    var raiz = document.documentElement;
+
+    function sincronizar() {
+      var verde = raiz.classList.contains("tema-verde");
+      fotos.forEach(function (f) {
+        f.setAttribute("aria-pressed", verde ? "true" : "false");
+      });
+    }
+
+    fotos.forEach(function (f) {
+      f.setAttribute("role", "button");
+      f.setAttribute("tabindex", "0");
+      f.setAttribute("aria-label", "Trocar foto e cores do site");
+
+      // A foto clicada toca a mesma animação da foto do topo, dentro da própria moldura
+      function pedirTroca() {
+        gatilho.dispatchEvent(new CustomEvent("trocar-tema", { detail: { origem: f } }));
+      }
+
+      f.addEventListener("click", pedirTroca);
+
+      f.addEventListener("keydown", function (evento) {
+        if (evento.key === "Enter" || evento.key === " ") {
+          evento.preventDefault();
+          pedirTroca();
+        }
+      });
+    });
+
+    new MutationObserver(sincronizar).observe(raiz, { attributes: true, attributeFilter: ["class"] });
+    sincronizar();
   }
 
   // Animação dentro do círculo da foto: ondas de transmissão saem do centro,
   // a ilustração do jornalismo (microfone) se abre sobre a foto e se dissolve
   // na ilustração de Belém (mercado e garça). Na volta, o caminho é o inverso.
-  function criarTransicao(foto) {
+  function criarTransicao(foto, retangular) {
     if (reduzMovimento || !Element.prototype.animate) return null;
 
     var camada = document.createElement("span");
-    camada.className = "foto-transicao";
+    camada.className = "foto-transicao" + (retangular ? " foto-transicao-retangular" : "");
     camada.setAttribute("aria-hidden", "true");
     camada.innerHTML =
       '<span class="foto-transicao-ilustracao foto-transicao-microfone"><img alt="" decoding="async"></span>' +
@@ -558,6 +614,7 @@
     iniciarRevelar();
     iniciarDigitacao();
     iniciarFoto();
+    iniciarFotosTrocaveis();
     iniciarFiltros();
     iniciarCarrossel();
     iniciarAcervo();

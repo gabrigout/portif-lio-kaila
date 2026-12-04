@@ -3570,7 +3570,7 @@ html.tema-verde .contact::after {
 
 /* quadro na proporção exata da capa (1681 x 935), para não haver faixas nem corte */
 .producao-documentario .video-quadro {
-  aspect-ratio: 1681 / 935;
+  aspect-ratio: 1100 / 612;
 }
 
 
@@ -3744,5 +3744,133 @@ html.tema-verde .section-title-wrap::after { opacity: 1; }
 @media screen and (max-width: 991px) {
   .services-thumb {
     padding-bottom: 36px;
+  }
+}
+
+
+/* e-mail e WhatsApp do cartão de Contato: ícone alinhado ao texto, no mesmo estilo das redes sociais */
+.contato-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contato-linha i {
+  color: var(--secondary-color);
+  font-size: 20px;
+  line-height: 1;
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: FOTOS DAS SEÇÕES SOBRE E FORMAÇÃO POR TEMA
+  No tema verde, uma foto diferente aparece no lugar da foto do tema vinho, com troca suave.
+-----------------------------------------*/
+.foto-moldura.foto-trocavel .foto-vinho,
+.foto-moldura.foto-trocavel .foto-verde {
+  transition: opacity 0.8s ease, visibility 0s linear 0s;
+}
+
+.foto-moldura.foto-trocavel .foto-verde {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: 50% 55%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+html.tema-verde .foto-moldura.foto-trocavel .foto-verde {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+html.tema-verde .foto-moldura.foto-trocavel .foto-vinho {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-moldura.foto-trocavel .foto-vinho,
+  .foto-moldura.foto-trocavel .foto-verde {
+    transition: none;
+  }
+}
+
+/* enquadramento da foto do tema verde na seção Sobre */
+.foto-moldura.foto-sobre .foto-verde {
+  object-position: 50% 35%;
+}
+
+/* fotos que trocam o tema ao clique: cursor, foco por teclado e leve destaque ao passar o mouse */
+.foto-moldura.foto-trocavel {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.foto-moldura.foto-trocavel:focus-visible {
+  outline: 4px solid var(--pink-color);
+  outline-offset: 6px;
+  border-radius: var(--border-radius-medium);
+}
+
+@media (hover: hover) {
+  .foto-moldura.foto-trocavel:hover .about-image {
+    filter: brightness(1.06);
+  }
+}
+
+/* enquadramento da foto do tema verde na seção Contato */
+.foto-moldura.foto-contato .foto-verde {
+  object-position: 50% 30%;
+}
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: TRANSIÇÃO NAS FOTOS RETANGULARES DAS SEÇÕES
+  Mesma animação da foto do topo (ondas, abertura em círculo e ilustrações),
+  recortada no formato da moldura.
+-----------------------------------------*/
+.foto-moldura > .foto-transicao-retangular {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: var(--border-radius-medium);
+}
+
+.foto-transicao-retangular .foto-transicao-ilustracao {
+  border-radius: 0;
+}
+
+/* ondas continuam circulares, com o diâmetro igual ao lado menor da moldura */
+.foto-transicao-retangular .foto-transicao-onda {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+/* aviso abaixo das fotos que trocam fotos e cores ao clique */
+.foto-dica {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 16px 0 0;
+  color: var(--secondary-color);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+}
+
+.foto-dica i {
+  flex: none;
+  font-size: 20px;
+  animation: dica-toque 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-dica i {
+    animation: none;
   }
 }
