@@ -2561,3 +2561,416 @@ html.tema-verde .contact::after {
     opacity: 0.1;
   }
 }
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: CARTÕES DE PRODUÇÃO
+  Cartão editorial: imagem no topo, categoria em destaque,
+  título, resumo e link no rodapé. Três cartões na mesma altura.
+-----------------------------------------*/
+.projects .row {
+  justify-content: center;
+}
+
+.projects .producao {
+  display: flex;
+}
+
+.projects .producao.is-oculta {
+  display: none;
+}
+
+.projects .projects-thumb {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.projects .projects-thumb .placeholder-box {
+  min-height: 0;
+  margin: 14px 14px 0;
+  aspect-ratio: 16 / 10;
+}
+
+.projects .projects-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 28px 28px;
+}
+
+.projects .projects-tag {
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: var(--border-radius-large);
+  background: var(--secondary-color);
+  color: var(--white-color);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.projects .projects-title {
+  margin-bottom: 12px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.projects .projects-info p {
+  margin-bottom: 16px;
+}
+
+.projects .producao-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.projects .producao-link::after {
+  content: "\f138";
+  flex: none;
+  font-family: "bootstrap-icons";
+  font-weight: normal;
+}
+
+@media screen and (max-width: 991px) {
+  .projects .projects-thumb {
+    margin-bottom: 8px;
+  }
+
+  .projects .projects-title {
+    font-size: 24px;
+  }
+}
+
+
+/* Textos: cartões compactos, para caber muitos sem alongar a página */
+.projects .producao-compacta .projects-thumb {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.projects .producao-compacta .placeholder-box {
+  margin: 10px 10px 0;
+  aspect-ratio: 16 / 9;
+  font-size: 13px;
+}
+
+.projects .producao-compacta .projects-info {
+  padding: 16px 18px 18px;
+}
+
+.projects .producao-compacta .projects-tag {
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  font-size: 11px;
+}
+
+.projects .producao-compacta .projects-title {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+.projects .producao-compacta .projects-info p {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.projects .producao-compacta .producao-link {
+  padding-top: 12px;
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 767px) {
+  .projects .producao-compacta .placeholder-box {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: CARROSSEL DE TEXTOS
+  Faixa horizontal que se arrasta com o dedo ou o mouse.
+  O cartão do centro se destaca e os das pontas ficam menores e mais claros.
+-----------------------------------------*/
+.projects .producao-carrossel {
+  display: block;
+}
+
+.projects .producao-carrossel.is-oculta {
+  display: none;
+}
+
+.carrossel {
+  position: relative;
+}
+
+.carrossel-faixa {
+  display: flex;
+  gap: 22px;
+  margin: 0 -12px;
+  padding: 34px calc(50% - min(160px, 40vw)) 40px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  counter-reset: slide;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+
+.carrossel-faixa::-webkit-scrollbar {
+  display: none;
+}
+
+.carrossel-faixa:focus-visible {
+  outline: 3px solid var(--pink-color);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-medium);
+}
+
+.carrossel-faixa.is-arrastando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.carrossel-faixa.is-arrastando a,
+.carrossel-faixa.is-arrastando .projects-thumb {
+  pointer-events: none;
+}
+
+.carrossel-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(320px, 80vw);
+  scroll-snap-align: center;
+  counter-increment: slide;
+  opacity: var(--op, 1);
+  transform: scale(var(--esc, 1));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.carrossel-slide .projects-thumb {
+  margin: 0;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* número do cartão sobre a imagem */
+.carrossel-slide::before {
+  content: counter(slide, decimal-leading-zero);
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 2px 10px;
+  border-radius: var(--border-radius-large);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--secondary-color);
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+}
+
+/* cartão do centro em destaque */
+.carrossel-slide.is-centro .projects-thumb {
+  border-color: var(--secondary-color);
+  box-shadow: 0 1rem 2.4rem rgba(var(--veu-rgb), 0.22);
+}
+
+/* setas */
+.carrossel-seta {
+  position: absolute;
+  top: calc(50% - 24px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--secondary-color);
+  border-radius: 50%;
+  background: var(--offwhite-color);
+  color: var(--secondary-color);
+  font-size: 20px;
+  box-shadow: 0 0.5rem 1.2rem rgba(var(--veu-rgb), 0.18);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.carrossel-anterior {
+  left: -14px;
+}
+
+.carrossel-proximo {
+  right: -14px;
+}
+
+.carrossel-seta:hover:not(:disabled) {
+  background: var(--secondary-color);
+  color: var(--white-color);
+  transform: scale(1.1);
+}
+
+.carrossel-seta:focus-visible {
+  outline: 3px solid var(--pink-color);
+  outline-offset: 2px;
+}
+
+.carrossel-seta:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* barra de progresso */
+.carrossel-progresso {
+  height: 4px;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 4px;
+  background: rgba(var(--veu-rgb), 0.14);
+  overflow: hidden;
+}
+
+.carrossel-progresso-barra {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--secondary-color);
+  transform: scaleX(var(--prog, 0.1));
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease-out;
+}
+
+/* entrada escalonada ao abrir a aba */
+@media (prefers-reduced-motion: no-preference) {
+  .producao-carrossel.is-entrando .carrossel-slide {
+    animation: carrossel-entra 0.6s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+}
+
+@keyframes carrossel-entra {
+  from { opacity: 0; translate: 60px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrossel-slide,
+  .carrossel-progresso-barra {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .carrossel-seta {
+    display: none;
+  }
+
+  .carrossel-faixa {
+    gap: 16px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: CARTÃO RECORTE DE JORNAL
+  Matérias sem imagem: papel texturizado, filete duplo no topo,
+  veículo e data como cabeçalho e leve inclinação, como um recorte.
+-----------------------------------------*/
+.projects .cartao-recorte {
+  background-color: var(--offwhite-color);
+  background-image: url(../images/detalhes/papel.svg);
+  border: 1px solid rgba(var(--veu-rgb), 0.22);
+  border-top: 5px double var(--secondary-color);
+  border-radius: 6px;
+  box-shadow: 0 0.35rem 0.9rem rgba(var(--veu-rgb), 0.1);
+  rotate: -0.5deg;
+}
+
+.carrossel-slide:nth-child(even) .cartao-recorte {
+  rotate: 0.45deg;
+}
+
+.carrossel-slide.is-centro .cartao-recorte {
+  rotate: 0deg;
+  border-color: rgba(var(--veu-rgb), 0.3);
+  border-top-color: var(--secondary-color);
+}
+
+.projects .cartao-recorte .projects-info {
+  padding: 18px 22px 20px;
+}
+
+/* cabeçalho: veículo e data, com filete fino embaixo */
+.projects .cartao-recorte .projects-tag {
+  display: block;
+  align-self: stretch;
+  margin-bottom: 14px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(var(--veu-rgb), 0.22);
+  border-radius: 0;
+  background: transparent;
+  color: var(--secondary-color);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding-right: 28px;
+}
+
+.projects .cartao-recorte .projects-title {
+  margin-bottom: 10px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.projects .cartao-recorte .projects-info p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.projects .cartao-recorte a.producao-link {
+  text-decoration: none;
+  color: var(--secondary-color);
+}
+
+.projects .cartao-recorte a.producao-link:hover,
+.projects .cartao-recorte a.producao-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.projects .cartao-recorte a.producao-link::after {
+  transition: transform 0.25s ease;
+}
+
+.projects .cartao-recorte a.producao-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* número do cartão no canto do cabeçalho, sem imagem por baixo */
+.carrossel-slide::before {
+  top: 24px;
+  right: 24px;
+  left: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--p-color);
+  font-size: 11px;
+}
+
+@media screen and (max-width: 767px) {
+  .projects .cartao-recorte .projects-title {
+    font-size: 19px;
+  }
+}

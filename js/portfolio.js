@@ -273,6 +273,118 @@
     }, function () {});
   }
 
+  // Carrossel de textos: arrasta com o mouse ou o dedo, setas, barra de progresso
+  // e destaque do cartão do centro
+  function iniciarCarrossel() {
+    var faixa = document.querySelector(".carrossel-faixa");
+    if (!faixa) return;
+
+    var slides = Array.prototype.slice.call(faixa.querySelectorAll(".carrossel-slide"));
+    var anterior = document.querySelector(".carrossel-anterior");
+    var proximo = document.querySelector(".carrossel-proximo");
+    var barra = document.querySelector(".carrossel-progresso-barra");
+    var quadro = null;
+
+    slides.forEach(function (slide, i) { slide.style.setProperty("--i", i); });
+
+    function atualizar() {
+      quadro = null;
+      var largura = faixa.clientWidth;
+      if (!largura) return;
+
+      var meio = faixa.scrollLeft + largura / 2;
+      var maisPerto = null;
+      var menorDistancia = Infinity;
+
+      slides.forEach(function (slide) {
+        var distancia = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - meio);
+        if (distancia < menorDistancia) { menorDistancia = distancia; maisPerto = slide; }
+        if (!reduzMovimento) {
+          var fator = Math.min(1, distancia / (largura * 0.65));
+          slide.style.setProperty("--esc", (1 - 0.08 * fator).toFixed(3));
+          slide.style.setProperty("--op", (1 - 0.5 * fator).toFixed(3));
+        }
+      });
+
+      slides.forEach(function (slide) { slide.classList.toggle("is-centro", slide === maisPerto); });
+
+      var maximo = faixa.scrollWidth - largura;
+      var progresso = maximo > 0 ? faixa.scrollLeft / maximo : 1;
+      if (barra) barra.style.setProperty("--prog", (0.08 + 0.92 * progresso).toFixed(3));
+      if (anterior) anterior.disabled = faixa.scrollLeft <= 4;
+      if (proximo) proximo.disabled = faixa.scrollLeft >= maximo - 4;
+    }
+
+    function agendar() {
+      if (!quadro) quadro = requestAnimationFrame(atualizar);
+    }
+
+    function passo() {
+      var primeiro = slides[0];
+      return primeiro ? primeiro.offsetWidth + 22 : 300;
+    }
+
+    function rolar(direcao) {
+      faixa.scrollBy({ left: direcao * passo(), behavior: reduzMovimento ? "auto" : "smooth" });
+    }
+
+    if (anterior) anterior.addEventListener("click", function () { rolar(-1); });
+    if (proximo) proximo.addEventListener("click", function () { rolar(1); });
+    faixa.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar);
+
+    // Arrastar com o mouse (no toque, a rolagem já é nativa)
+    var arrastando = false;
+    var inicioX = 0;
+    var inicioRolagem = 0;
+    var moveu = false;
+
+    faixa.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      arrastando = true;
+      moveu = false;
+      inicioX = e.clientX;
+      inicioRolagem = faixa.scrollLeft;
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (!arrastando) return;
+      var delta = e.clientX - inicioX;
+      if (!moveu && Math.abs(delta) > 4) {
+        moveu = true;
+        faixa.classList.add("is-arrastando");
+      }
+      if (moveu) faixa.scrollLeft = inicioRolagem - delta;
+    });
+
+    function soltar() {
+      if (!arrastando) return;
+      arrastando = false;
+      if (!moveu) return;
+      var meio = faixa.scrollLeft + faixa.clientWidth / 2;
+      var alvo = slides.reduce(function (melhor, slide) {
+        var d = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - meio);
+        return !melhor || d < melhor.d ? { slide: slide, d: d } : melhor;
+      }, null);
+      faixa.classList.remove("is-arrastando");
+      if (alvo) {
+        faixa.scrollTo({
+          left: alvo.slide.offsetLeft + alvo.slide.offsetWidth / 2 - faixa.clientWidth / 2,
+          behavior: reduzMovimento ? "auto" : "smooth"
+        });
+      }
+    }
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
+
+    // Ao voltar para a aba de textos, recalcula as posições
+    document.querySelectorAll(".filtro-btn").forEach(function (botao) {
+      botao.addEventListener("click", function () { requestAnimationFrame(agendar); });
+    });
+
+    atualizar();
+  }
+
   // Filtros de produções
   function iniciarFiltros() {
     var botoes = document.querySelectorAll(".filtro-btn");
@@ -308,6 +420,7 @@
     iniciarDigitacao();
     iniciarFoto();
     iniciarFiltros();
+    iniciarCarrossel();
   });
 
   window.addEventListener("load", prepararFundoVerde);
