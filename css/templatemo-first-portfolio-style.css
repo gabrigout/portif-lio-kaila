@@ -3285,3 +3285,417 @@ html.tema-verde .contact::after {
     transition: none;
   }
 }
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: REELS VERTICAIS (AUDIOVISUAL)
+  Cartões 9:16 em faixa horizontal. O player do Instagram só carrega após o clique.
+-----------------------------------------*/
+.projects .producao-reels {
+  display: block;
+  margin-top: 28px;
+}
+
+.projects .producao-reels.is-oculta {
+  display: none;
+}
+
+.reels-bloco {
+  padding-top: 28px;
+  border-top: 1px solid var(--border-color);
+}
+
+.reels-titulo {
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.reels-frase {
+  max-width: 640px;
+  margin: 0 auto 22px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.reels-carrossel {
+  position: relative;
+}
+
+.reels-faixa {
+  display: flex;
+  gap: 20px;
+  padding: 24px 6px 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reels-faixa::-webkit-scrollbar {
+  display: none;
+}
+
+.reels-faixa:focus-visible {
+  outline: 3px solid var(--pink-color);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-medium);
+}
+
+.projects .reel-cartao {
+  display: flex;
+  flex: 0 0 clamp(220px, 23vw, 270px);
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  scroll-snap-align: start;
+}
+
+@media screen and (min-width: 1200px) {
+  .projects .reel-cartao {
+    flex: 1 1 0;
+    min-width: 220px;
+  }
+}
+
+.reel-quadro {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+  background: rgb(var(--veu-rgb));
+}
+
+.reel-play {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* capa ilustrada no estilo do site; troque por uma imagem com .reel-capa-img */
+.reel-capa,
+.reel-capa-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reel-capa-img {
+  object-fit: cover;
+  transition: filter 0.4s ease;
+}
+
+/* com imagem, a capa ilustrada não aparece */
+.reel-capa-img ~ .reel-capa {
+  display: none;
+}
+
+.reel-capa-img + .reel-capa + .video-play-icone,
+.reel-capa-img ~ .video-play-icone {
+  z-index: 2;
+}
+
+.reel-capa {
+  background:
+    url(../images/detalhes/papel.svg),
+    radial-gradient(circle at 80% 18%, rgba(255, 244, 228, 0.22) 0%, rgba(255, 244, 228, 0) 45%),
+    linear-gradient(165deg, rgb(var(--veu-rgb)) 0%, var(--secondary-color) 120%);
+  transition: filter 0.4s ease;
+}
+
+.reel-capa-icone {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.reel-play:hover .reel-capa,
+.reel-play:hover .reel-capa-img {
+  filter: brightness(1.12);
+}
+
+.reel-play:hover .video-play-icone,
+.reel-play:focus-visible .video-play-icone {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.reel-play:focus-visible {
+  outline: 4px solid var(--pink-color);
+  outline-offset: -4px;
+}
+
+.reel-play .video-play-icone {
+  top: 74%;
+  width: 64px;
+  height: 64px;
+  font-size: 34px;
+}
+
+.projects .reel-cartao .projects-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+}
+
+.projects .reel-cartao .projects-tag {
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: var(--border-radius-large);
+  background: var(--secondary-color);
+  color: var(--white-color);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.projects .reel-cartao .projects-title {
+  margin-bottom: 8px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.projects .reel-cartao .projects-info p {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.projects .reel-cartao .producao-link {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 15px;
+}
+
+.projects .reel-cartao a.producao-link {
+  text-decoration: none;
+}
+
+.projects .reel-cartao a.producao-link:hover,
+.projects .reel-cartao a.producao-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reels-anterior {
+  left: -14px;
+}
+
+.reels-proximo {
+  right: -14px;
+}
+
+@media screen and (max-width: 767px) {
+  .reels-titulo {
+    font-size: 22px;
+  }
+
+  .reels-faixa {
+    gap: 16px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .projects .reel-cartao {
+    flex: 0 0 76vw;
+    max-width: 320px;
+    scroll-snap-align: center;
+  }
+
+  .reels-carrossel .carrossel-seta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-capa {
+    transition: none;
+  }
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: DOCUMENTÁRIO (AUDIOVISUAL)
+  Reaproveita o cartão de vídeo; a capa ilustrada preenche o quadro 16:9.
+-----------------------------------------*/
+.projects .producao-documentario.is-oculta {
+  display: none;
+}
+
+.video-play .reel-capa-img {
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.video-play:hover .reel-capa {
+  filter: brightness(1.08);
+}
+
+.producao-documentario .reel-capa-icone {
+  right: 24px;
+  bottom: 22px;
+  font-size: 38px;
+}
+
+/* capa do documentário: imagem 16:9 inteira, sem corte; o degradê do botão fica mais leve para não cobrir o título da capa */
+.producao-documentario .video-play .capa-documentario {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgb(var(--veu-rgb));
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.producao-documentario .video-play::after {
+  background: linear-gradient(180deg, rgba(var(--veu-rgb), 0) 70%, rgba(var(--veu-rgb), 0.25) 100%);
+}
+
+.producao-documentario .video-play:hover .capa-documentario {
+  transform: none;
+  filter: brightness(1.06);
+}
+
+/* quadro na proporção exata da capa (1681 x 935), para não haver faixas nem corte */
+.producao-documentario .video-quadro {
+  aspect-ratio: 1681 / 935;
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: DETALHES DE FUNDO NOS BLOCOS DE COR SÓLIDA
+  Textura de papel e brilho suave sobre a cor do tema (vinho ou verde),
+  como nas capas e no restante do site. A cor continua vindo de --secondary-color e --night-color.
+-----------------------------------------*/
+:root {
+  --detalhe-bloco:
+    url(../images/detalhes/papel.svg),
+    radial-gradient(circle at 85% 0%, rgba(255, 244, 228, 0.2) 0%, rgba(255, 244, 228, 0) 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+.is-sticky,
+.is-sticky .navbar .container {
+  background-image: var(--detalhe-bloco);
+}
+
+.section-title-wrap,
+.projects .projects-tag,
+.custom-btn,
+.custom-btn:hover,
+.filtro-btn:hover,
+.filtro-btn.is-ativo {
+  background-image: var(--detalhe-bloco);
+}
+
+.navbar .custom-btn,
+.navbar .custom-btn:hover {
+  background-image: none;
+}
+
+
+/*---------------------------------------
+  PORTFÓLIO KAILA FONSECA: DESENHOS NAS ÁREAS DE COR SÓLIDA
+  Menu fixo e faixas de título. Duas camadas, como nas seções:
+  ::before no tema vinho (jornalismo) e ::after no tema verde (Belém e natureza),
+  com troca suave de opacidade. Os desenhos ficam à direita, em tom claro, sem receber cliques.
+  Para trocar um desenho, mude o arquivo .svg no seletor correspondente.
+-----------------------------------------*/
+:root {
+  --detalhe-desenho: rgba(255, 255, 255, 0.17);
+}
+
+.is-sticky .navbar .container,
+.section-title-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-title-wrap {
+  overflow: hidden;
+}
+
+.section-title-wrap h2,
+.is-sticky .navbar .navbar-nav {
+  position: relative;
+  z-index: 1;
+}
+
+.is-sticky .navbar .container::before,
+.is-sticky .navbar .container::after,
+.section-title-wrap::before,
+.section-title-wrap::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  bottom: 6px;
+  z-index: 0;
+  width: min(190px, 28%);
+  background: var(--detalhe-desenho);
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: right center;
+  mask-position: right center;
+  transition: opacity 0.8s ease;
+}
+
+/* vinho: camada ::before visível; verde: camada ::after visível */
+.is-sticky .navbar .container::before,
+.section-title-wrap::before { opacity: 1; }
+
+.is-sticky .navbar .container::after,
+.section-title-wrap::after { opacity: 0; }
+
+html.tema-verde .is-sticky .navbar .container::before,
+html.tema-verde .section-title-wrap::before { opacity: 0; }
+
+html.tema-verde .is-sticky .navbar .container::after,
+html.tema-verde .section-title-wrap::after { opacity: 1; }
+
+/* menu fixo: avião de papel (vinho) e folhas (verde) */
+.is-sticky .navbar .container::before { -webkit-mask-image: url(../images/detalhes/aviao-papel.svg); mask-image: url(../images/detalhes/aviao-papel.svg); }
+.is-sticky .navbar .container::after { -webkit-mask-image: url(../images/detalhes/folhas.svg); mask-image: url(../images/detalhes/folhas.svg); }
+
+/* faixas de título: vinho / verde */
+.about .section-title-wrap::before { -webkit-mask-image: url(../images/detalhes/aviao-papel.svg); mask-image: url(../images/detalhes/aviao-papel.svg); }
+.about .section-title-wrap::after { -webkit-mask-image: url(../images/detalhes/folhas.svg); mask-image: url(../images/detalhes/folhas.svg); }
+.experiences .section-title-wrap::before { -webkit-mask-image: url(../images/detalhes/jornal-canto.svg); mask-image: url(../images/detalhes/jornal-canto.svg); }
+.experiences .section-title-wrap::after { -webkit-mask-image: url(../images/detalhes/rio.svg); mask-image: url(../images/detalhes/rio.svg); }
+.services .section-title-wrap::before { -webkit-mask-image: url(../images/detalhes/microfone-ondas.svg); mask-image: url(../images/detalhes/microfone-ondas.svg); }
+.services .section-title-wrap::after { -webkit-mask-image: url(../images/detalhes/galho-mangueira.svg); mask-image: url(../images/detalhes/galho-mangueira.svg); }
+.projects .section-title-wrap::before { -webkit-mask-image: url(../images/detalhes/colunas.svg); mask-image: url(../images/detalhes/colunas.svg); }
+.projects .section-title-wrap::after { -webkit-mask-image: url(../images/detalhes/torre.svg); mask-image: url(../images/detalhes/torre.svg); }
+.contact .section-title-wrap::before { -webkit-mask-image: url(../images/detalhes/aviao-papel-esq.svg); mask-image: url(../images/detalhes/aviao-papel-esq.svg); }
+.contact .section-title-wrap::after { -webkit-mask-image: url(../images/detalhes/garca.svg); mask-image: url(../images/detalhes/garca.svg); }
+
+/* celular: o menu fixo não leva desenho e as faixas ficam com um desenho menor */
+@media screen and (max-width: 991px) {
+  .is-sticky .navbar .container::before,
+  .is-sticky .navbar .container::after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .section-title-wrap::before,
+  .section-title-wrap::after {
+    width: 22%;
+    right: 10px;
+  }
+}

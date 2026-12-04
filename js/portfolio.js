@@ -467,7 +467,7 @@
 
       botao.addEventListener("click", function () {
         var iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + botao.getAttribute("data-video-id") + "?autoplay=1&rel=0";
+        iframe.src = botao.getAttribute("data-video-src") || ("https://www.youtube-nocookie.com/embed/" + botao.getAttribute("data-video-id") + "?autoplay=1&rel=0");
         iframe.title = botao.getAttribute("data-video-titulo") || "Vídeo";
         iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         iframe.setAttribute("allowfullscreen", "");
@@ -489,6 +489,39 @@
     document.querySelectorAll(".filtro-btn").forEach(function (botao) {
       botao.addEventListener("click", parar);
     });
+  }
+
+  // Reels do Instagram: faixa horizontal com setas.
+  // O botão de reproduzir e o link abrem o reel no Instagram.
+  function iniciarReels() {
+    var cartoes = document.querySelectorAll(".reel-cartao");
+    var faixa = document.querySelector(".reels-faixa");
+    if (!cartoes.length || !faixa) return;
+
+    var anterior = document.querySelector(".reels-anterior");
+    var proximo = document.querySelector(".reels-proximo");
+
+    function atualizarSetas() {
+      var maximo = faixa.scrollWidth - faixa.clientWidth;
+      if (anterior) anterior.disabled = faixa.scrollLeft <= 4;
+      if (proximo) proximo.disabled = maximo <= 4 || faixa.scrollLeft >= maximo - 4;
+    }
+
+    function rolar(direcao) {
+      faixa.scrollBy({ left: direcao * (cartoes[0].offsetWidth + 20), behavior: reduzMovimento ? "auto" : "smooth" });
+    }
+
+    if (anterior) anterior.addEventListener("click", function () { rolar(-1); });
+    if (proximo) proximo.addEventListener("click", function () { rolar(1); });
+    faixa.addEventListener("scroll", atualizarSetas, { passive: true });
+    window.addEventListener("resize", atualizarSetas);
+
+    // Ao voltar para a aba Audiovisual, recalcula as setas
+    document.querySelectorAll(".filtro-btn").forEach(function (b) {
+      b.addEventListener("click", function () { requestAnimationFrame(atualizarSetas); });
+    });
+
+    atualizarSetas();
   }
 
   // Filtros de produções
@@ -529,6 +562,7 @@
     iniciarCarrossel();
     iniciarAcervo();
     iniciarVideos();
+    iniciarReels();
   });
 
   window.addEventListener("load", prepararFundoVerde);
